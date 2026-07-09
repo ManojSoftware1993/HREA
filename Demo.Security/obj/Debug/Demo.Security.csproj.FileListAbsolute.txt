@@ -1,0 +1,15 @@
+D:\siva\Movement Management System\Development\WarehouseManagement\Demo.Security\bin\Debug\Demo.Security.dll
+D:\siva\Movement Management System\Development\WarehouseManagement\Demo.Security\bin\Debug\Demo.Security.pdb
+D:\siva\Movement Management System\Development\WarehouseManagement\Demo.Security\obj\Debug\Demo.Security.dll
+D:\siva\Movement Management System\Development\WarehouseManagement\Demo.Security\obj\Debug\Demo.Security.pdb
+D:\siva\HREA\Demo.Security\bin\Debug\Demo.Security.dll
+D:\siva\HREA\Demo.Security\bin\Debug\Demo.Security.pdb
+D:\siva\HREA\Demo.Security\obj\Debug\Demo.Security.dll
+D:\siva\HREA\Demo.Security\obj\Debug\Demo.Security.pdb
+D:\siva\HREA\Demo.Security\obj\Debug\Demo.Security.csprojResolveAssemblyReference.cache
+G:\MyProject\HREA\Demo.Security\bin\Debug\Demo.Security.dll
+G:\MyProject\HREA\Demo.Security\bin\Debug\Demo.Security.pdb
+G:\MyProject\HREA\Demo.Security\obj\Debug\Demo.Security.csproj.AssemblyReference.cache
+G:\MyProject\HREA\Demo.Security\obj\Debug\Demo.Security.csproj.CoreCompileInputs.cache
+G:\MyProject\HREA\Demo.Security\obj\Debug\Demo.Security.dll
+G:\MyProject\HREA\Demo.Security\obj\Debug\Demo.Security.pdb

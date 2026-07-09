@@ -1,0 +1,11 @@
+D:\siva\HREA\DOB\bin\Debug\DOB.dll
+D:\siva\HREA\DOB\bin\Debug\DOB.pdb
+D:\siva\HREA\DOB\obj\Debug\DOB.dll
+D:\siva\HREA\DOB\obj\Debug\DOB.pdb
+D:\siva\HREA\DOB\obj\Debug\DOB.csprojResolveAssemblyReference.cache
+G:\MyProject\HREA\DOB\bin\Debug\DOB.dll
+G:\MyProject\HREA\DOB\bin\Debug\DOB.pdb
+G:\MyProject\HREA\DOB\obj\Debug\DOB.csproj.AssemblyReference.cache
+G:\MyProject\HREA\DOB\obj\Debug\DOB.csproj.CoreCompileInputs.cache
+G:\MyProject\HREA\DOB\obj\Debug\DOB.dll
+G:\MyProject\HREA\DOB\obj\Debug\DOB.pdb

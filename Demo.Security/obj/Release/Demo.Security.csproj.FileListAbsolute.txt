@@ -1,0 +1,10 @@
+D:\siva\Movement Management System\Development\WarehouseManagement\Demo.Security\bin\Release\Demo.Security.dll
+D:\siva\Movement Management System\Development\WarehouseManagement\Demo.Security\bin\Release\Demo.Security.pdb
+D:\siva\Movement Management System\Development\WarehouseManagement\Demo.Security\obj\Release\Demo.Security.dll
+D:\siva\Movement Management System\Development\WarehouseManagement\Demo.Security\obj\Release\Demo.Security.pdb
+D:\siva\Movement Management System\Development\WarehouseManagement\Demo.Security\obj\Release\Demo.Security.csprojResolveAssemblyReference.cache
+D:\siva\HREA\Demo.Security\bin\Release\Demo.Security.dll
+D:\siva\HREA\Demo.Security\bin\Release\Demo.Security.pdb
+D:\siva\HREA\Demo.Security\obj\Release\Demo.Security.csprojResolveAssemblyReference.cache
+D:\siva\HREA\Demo.Security\obj\Release\Demo.Security.dll
+D:\siva\HREA\Demo.Security\obj\Release\Demo.Security.pdb

@@ -1,0 +1,166 @@
+﻿
+@model  DOB.BankEmployee
+@{
+    ViewBag.Title = "BankworgDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    .redClass {
+        color: red;
+    }
+
+    #example1_wrapper {
+        overflow: auto;
+    }
+</style>
+
+<div class="box box-solid box-warning">
+    <div class="box-header">
+        <h3 class="box-title">Leave Survey</h3>
+    </div><!-- /.box-header -->
+    <div class="box-body">
+        @using (Html.BeginForm("LeaveSurvey", "Reports", new { option = 2 }))
+        {
+              if (ViewData.ModelState["ERROR"] != null && ViewData.ModelState["ERROR"].Errors.Count() > 0)
+        {
+
+            <div class="bs-example">
+                <div class="alert alert-danger ">
+                    <a href="#" class="close" data-dismiss="alert">&times;</a>
+                    <strong>Warning! </strong>@Html.ValidationMessage("ERROR")
+                </div>
+            </div>
+        }
+        else if (ViewData.ModelState["success"] != null && ViewData.ModelState["success"].Errors.Count() > 0)
+        {
+            <div class="bs-example">
+                <div class="alert alert-success">
+                    <a href="#" class="close" data-dismiss="alert">&times;</a>
+                    <strong>success! </strong>@Html.ValidationMessage("success")
+                </div>
+            </div>
+        }
+            <div class="box padding">
+                <div class="row padding">
+
+
+                    <div class="col-xs-3">
+                        <div class="input-group date">
+                            <div class="input-group-addon">
+                                Status
+                            </div>
+                            <div class="form-group has-feedback">
+                                Yes:   @Html.RadioButton("Status", "1")
+                                No: @Html.RadioButton("Status", "0")
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row padding">
+                    <div class="col-xs-6">
+                        <button type="submit" name="Command" id="btnSearch" value="Search" class="btn btn-success btn-flat">Search</button>
+                        <button type="button" onclick="clearSearch()" class="btn btn-warning btn-flat">Clear</button>
+                    </div>
+                    <div class="col-xs-6"></div>
+                </div>
+            </div>
+
+            <div class="box padding">
+                <table id="example1" class="table table-bordered table-hover dataTable" role="grid" aria-describedby="example2_info">
+                    <thead>
+                        <tr role="row">
+
+                            <th>EID</th>
+                            <th>NAME</th>
+                            <th>BUILDING</th>
+                            <th>LINE</th>
+                            <th>LOCATION</th>
+                            <th>ROUTE</th>
+                            <th>DIST</th>
+                            <th>CELL </th>
+                            <th>ALTRCELL</th>
+                            <th>QUALIFICATION</th>
+                            <th>COURSE</th>
+                            <th>STATUS</th>
+                           
+                            <th>REASION]</th>
+                            <th>REASON_REMARKS]</th>
+                            <th>LEAVEREQ]</th>
+                            
+
+                    </thead>
+                    <tbody>
+                        @foreach (System.Data.DataRow binRow in Model.BankEmplist.Rows)
+                        {
+                            <tr role="row" class="odd">
+
+                                <td>@binRow["EID"].ToString()</td>
+                                <td>@binRow["NAME"].ToString()</td>
+                                <td>@binRow["BUILDING"].ToString()</td>
+                                <td>@binRow["LINE"].ToString()</td>
+                                <td>@binRow["LOCATION"].ToString()</td>
+                                <td>@binRow["ROUTE"].ToString()</td>
+                                <td>@binRow["DIST"].ToString()</td>
+                                <td>@binRow["CELL"].ToString()</td>
+
+                                <td>@binRow["ALTRCELL"].ToString()</td>
+                                <td>@binRow["QUALIFICATION"].ToString()</td>
+                                <td>@binRow["COURSE"].ToString()</td>
+                                <td>@binRow["STATUS"].ToString()</td>
+                                <td>@binRow["REASION"].ToString()</td>
+
+                                <td>@binRow["REASON_REMARKS"].ToString()</td>
+                                <td>@binRow["LEAVEREQ"].ToString()</td>
+                               
+
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+
+                    </tfoot>
+                </table>
+            </div>
+            <div class="box padding">
+                @if (Model.BankEmplist.Rows.Count > 0)
+                {
+                    <div class="row">
+                        <div class="col-xs-2">
+                        </div>
+                        <div class="col-xs-2">
+                            <label>Export Format File :</label>
+                        </div>
+                        <div class="col-xs-2">
+                            @Html.DropDownListFor(model => model.ExportType, new SelectList(Model.ExportTypes, Model.ExportTypes), new { @class = "form-control select2 select2-hidden-accessible", @style = "width: 100%;" })
+                        </div>
+                        <div class="col-xs-2">
+                            <button type="submit" name="Command" id="btnExport" value="Export" onclick="GetClientReport()" class="btn btn-primary btn-flat">Export File</button>
+                        </div>
+                        <div class="col-xs-4">
+                        </div>
+                    </div>
+                }
+            </div>
+
+        }
+    </div>
+</div>
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-ui-1.12.2.min.js"></script>
+<script>
+
+    function GetClientReport() {
+        debugger;
+        var Export ="EXCEL"
+
+        window.open('/Reports/getresults?id=' + Export + '&RptName=LeaveSurvey.rdlc', "_blank");
+    };
+</script>

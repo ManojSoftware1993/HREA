@@ -1,0 +1,16 @@
+D:\siva\HREA\DAL\bin\Debug\DAL.dll
+D:\siva\HREA\DAL\bin\Debug\DAL.pdb
+D:\siva\HREA\DAL\bin\Debug\DOB.dll
+D:\siva\HREA\DAL\bin\Debug\DOB.pdb
+D:\siva\HREA\DAL\obj\Debug\DAL.csprojResolveAssemblyReference.cache
+D:\siva\HREA\DAL\obj\Debug\DAL.dll
+D:\siva\HREA\DAL\obj\Debug\DAL.pdb
+G:\MyProject\HREA\DAL\bin\Debug\DAL.dll
+G:\MyProject\HREA\DAL\bin\Debug\DAL.pdb
+G:\MyProject\HREA\DAL\bin\Debug\DOB.dll
+G:\MyProject\HREA\DAL\bin\Debug\DOB.pdb
+G:\MyProject\HREA\DAL\obj\Debug\DAL.csproj.AssemblyReference.cache
+G:\MyProject\HREA\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
+G:\MyProject\HREA\DAL\obj\Debug\DAL.csproj.CopyComplete
+G:\MyProject\HREA\DAL\obj\Debug\DAL.dll
+G:\MyProject\HREA\DAL\obj\Debug\DAL.pdb

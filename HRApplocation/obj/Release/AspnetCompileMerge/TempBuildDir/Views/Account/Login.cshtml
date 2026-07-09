@@ -1,0 +1,46 @@
+﻿@model HRApplocation.Models.LoginViewModel
+
+@{
+    ViewBag.Title = "Login";
+}
+
+
+<div id="bg">
+    @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+    {
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="container">
+
+            <header class="codrops-top">
+                <h1><strong>HUMAN RESORECE System</strong></h1>
+                <h2>Login Form</h2>
+
+            </header>
+            <section class="main">
+                <div class="form-2">
+                    <h1><span class="log-in">Log in</span> </h1>
+                    <p class="float">
+                        <label for="login"><i class="icon-user"></i>User ID</label>
+                        @*<input type="text" name="login" placeholder="Username or email">*@
+                        @Html.TextBoxFor(e => e.UserName, new { placeholder = "Username" })
+                        @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+                    </p>
+                    <p class="float">
+                        <label for="password"><i class="icon-lock"></i>Password</label>
+                        @*<input type="password" name="password" placeholder="Password" class="showpassword">*@
+                        @Html.PasswordFor(e => e.Password, new { placeholder = "Password", @class = "showpassword" })
+                        @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                    </p>
+                    <p class="clearfix">
+                        <input type="submit" name="submit" value="Log in">
+                    </p>
+                </div>
+            </section>
+        </div>
+
+    }
+
+
+</div>

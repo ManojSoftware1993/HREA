@@ -1,0 +1,77 @@
+﻿@{
+    ViewBag.Title = "Operator";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    .redClass {
+        color: red;
+    }
+
+    #example1_wrapper {
+        overflow: auto;
+        font-size: 12px;
+    }
+
+    #example1 {
+        font-size: 12px;
+    }
+</style>
+
+<div class="box box-solid box-warning">
+    <div class="box-header">
+        <h3 class="box-title">Download Updated  Operator Details</h3>
+    </div><!-- /.box-header -->
+    <div class="box-body">
+        @using (Html.BeginForm("Operator", "Reports", new { option = 2 }))
+        {
+            if (ViewData.ModelState["ERROR"] != null && ViewData.ModelState["ERROR"].Errors.Count() > 0)
+            {
+
+                <div class="bs-example">
+                    <div class="alert alert-danger ">
+                        <a href="#" class="close" data-dismiss="alert">&times;</a>
+                        <strong>Warning! </strong>@Html.ValidationMessage("ERROR")
+                    </div>
+                </div>
+            }
+            else if (ViewData.ModelState["success"] != null && ViewData.ModelState["success"].Errors.Count() > 0)
+            {
+                <div class="bs-example">
+                    <div class="alert alert-success">
+                        <a href="#" class="close" data-dismiss="alert">&times;</a>
+                        <strong>success! </strong>@Html.ValidationMessage("success")
+                    </div>
+                </div>
+            }
+
+            <div class="box padding">
+
+                <div class="row">
+                    <div class="col-xs-2">
+                    </div>
+                    <div class="col-xs-2">
+                        <label>Export Format File :</label>
+                    </div>
+
+                    <div class="col-xs-2">
+                        <button type="submit" name="Command" id="btnExport" value="Export" class="btn btn-primary btn-flat fa-download">Export File</button>
+                    </div>
+                    <div class="col-xs-4">
+                    </div>
+                </div>
+
+            </div>
+
+        }
+    </div>
+</div>
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />

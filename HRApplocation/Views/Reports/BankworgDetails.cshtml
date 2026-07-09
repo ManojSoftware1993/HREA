@@ -1,0 +1,163 @@
+﻿
+@model  DOB.BankEmployee
+@{
+    ViewBag.Title = "BankworgDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    .redClass {
+        color: red;
+    }
+
+    #example1_wrapper {
+        overflow: auto;
+    }
+</style>
+
+<div class="box box-solid box-warning">
+    <div class="box-header">
+        <h3 class="box-title">Bank Worgn Employee Details</h3>
+    </div><!-- /.box-header -->
+    <div class="box-body">
+        @using (Html.BeginForm("BankworgDetails", "Reports", new { option = 2 }))
+        {
+             if (ViewData.ModelState["ERROR"] != null && ViewData.ModelState["ERROR"].Errors.Count() > 0)
+        {
+
+            <div class="bs-example">
+                <div class="alert alert-danger ">
+                    <a href="#" class="close" data-dismiss="alert">&times;</a>
+                    <strong>Warning! </strong>@Html.ValidationMessage("ERROR")
+                </div>
+            </div>
+        }
+        else if (ViewData.ModelState["success"] != null && ViewData.ModelState["success"].Errors.Count() > 0)
+        {
+            <div class="bs-example">
+                <div class="alert alert-success">
+                    <a href="#" class="close" data-dismiss="alert">&times;</a>
+                    <strong>success! </strong>@Html.ValidationMessage("success")
+                </div>
+            </div>
+        }
+            <div class="box padding">
+                <div class="row padding">
+
+
+                    <div class="col-xs-3">
+                        <div class="input-group date">
+                            <div class="input-group-addon">
+                                <i class="fa fa-calendar"></i>
+                            </div>
+                            @Html.TextBox("PostedDate", "", new { @id = "datepicker", @class = "form-control pull-right", autocomplete = "off"  })
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row padding">
+                    <div class="col-xs-6">
+                        <button type="submit" name="Command" id="btnSearch" value="Search" class="btn btn-success btn-flat">Search</button>
+                        <button type="button" onclick="clearSearch()" class="btn btn-warning btn-flat">Clear</button>
+                    </div>
+                    <div class="col-xs-6"></div>
+                </div>
+            </div>
+
+            <div class="box padding">
+                <table id="example1" class="table table-bordered table-hover dataTable" role="grid" aria-describedby="example2_info">
+                    <thead>
+                        <tr role="row">
+
+                            <th>Employeeid  </th>
+                            <th>Name  </th>
+                            <th>A/C  </th>
+                            <th>IFScode  </th>
+                            <th>BankName  </th>
+                            <th>VendorCode  </th>
+                            <th>Remarks  </th>
+                            <th>MonthEnd  </th>
+                            <th>Salarystatus </th>
+                            <th>Details  </th>
+                            <th>CreateBY  </th>
+                            <th>CreatedDate  </th>
+                            
+                            <th>UpdateIFSCode</th>
+                            <th>UpdateA/C</th>
+                            <th>UpdateBy  </th>
+                            <th>UpdateDate  </th>
+
+                    </thead>
+                    <tbody>
+                        @foreach (System.Data.DataRow binRow in Model.BankEmplist.Rows)
+                        {
+                            <tr role="row" class="odd">
+
+                                <td>@binRow["Employeeid"].ToString()</td>
+                                <td>@binRow["Name"].ToString()</td>
+                                <td>@binRow["Account"].ToString()</td>
+                                <td>@binRow["IFScode"].ToString()</td>
+                                <td>@binRow["BankName"].ToString()</td>
+                                <td>@binRow["VendorCode"].ToString()</td>
+                                <td>@binRow["Remarks"].ToString()</td>
+                                <td>@binRow["MonthEnd"].ToString()</td>
+
+                                <td>@binRow["Salarystatus"].ToString()</td>
+                                <td>@binRow["Details"].ToString()</td>
+                                <td>@binRow["CreateBY"].ToString()</td>
+                                <td>@binRow["CreatedDate"].ToString()</td>
+                                <td>@binRow["UpdateIFSCode"].ToString()</td>
+
+                                <td>@binRow["UpAccount"].ToString()</td>
+                                <td>@binRow["UpdateBy"].ToString()</td>
+                                <td>@binRow["UpdateDate"].ToString()</td>
+
+
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+
+                    </tfoot>
+                </table>
+            </div>
+            <div class="box padding">
+                @if (Model.BankEmplist.Rows.Count > 0)
+                {
+                    <div class="row">
+                        <div class="col-xs-2">
+                        </div>
+                        <div class="col-xs-2">
+                            <label>Export Format File :</label>
+                        </div>
+                        <div class="col-xs-2">
+                            @Html.DropDownListFor(model => model.ExportType, new SelectList(Model.ExportTypes, Model.ExportTypes), new { @class = "form-control select2 select2-hidden-accessible", @style = "width: 100%;" })
+                        </div>
+                        <div class="col-xs-2">
+                            <button type="submit" name="Command" id="btnExport" value="Export" onclick="GetClientReport()" class="btn btn-primary btn-flat">Export File</button>
+                        </div>
+                        <div class="col-xs-4">
+                        </div>
+                    </div>
+                }
+            </div>
+
+        }
+    </div>
+</div>
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-ui-1.12.2.min.js"></script>
+<script>
+   
+    function GetClientReport() {
+        debugger;
+        var Export = $("#ExportType :selected").text();
+
+        window.open('/Reports/getresults?id=' + Export + '&RptName=EmplyeeBankWorgnDetails.rdlc', "_blank");
+    };
+</script>

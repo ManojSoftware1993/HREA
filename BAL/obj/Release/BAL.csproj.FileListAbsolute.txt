@@ -1,0 +1,9 @@
+D:\siva\HREA\BAL\bin\Release\BAL.dll
+D:\siva\HREA\BAL\bin\Release\BAL.pdb
+D:\siva\HREA\BAL\bin\Release\DAL.dll
+D:\siva\HREA\BAL\bin\Release\DOB.dll
+D:\siva\HREA\BAL\bin\Release\DAL.pdb
+D:\siva\HREA\BAL\bin\Release\DOB.pdb
+D:\siva\HREA\BAL\obj\Release\BAL.csprojResolveAssemblyReference.cache
+D:\siva\HREA\BAL\obj\Release\BAL.dll
+D:\siva\HREA\BAL\obj\Release\BAL.pdb

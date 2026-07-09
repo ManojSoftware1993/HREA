@@ -1,0 +1,223 @@
+﻿@model DOB.BankEmployee
+@{
+    ViewBag.Title = "EmployeeBank";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@using (Html.BeginForm("EmployeeBank", "HRBank", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+{
+
+    <div class="box box-solid box-warning" id="masterRoom">
+        <div class="box-header">
+            <h3 class="box-title">Employee Bank Details</h3>
+            <div class="box-tools pull-right">
+                <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
+                    <i class="fa fa-minus"></i>
+                </button>
+            </div>
+        </div><!-- /.box-header -->
+        @if (ViewData.ModelState["ERROR"] != null && ViewData.ModelState["ERROR"].Errors.Count() > 0)
+        {
+
+            <div class="bs-example">
+                <div class="alert alert-danger ">
+                    <a href="#" class="close" data-dismiss="alert">&times;</a>
+                    <strong>Warning! </strong>@Html.ValidationMessage("ERROR")
+                </div>
+            </div>
+        }
+        else if (ViewData.ModelState["success"] != null && ViewData.ModelState["success"].Errors.Count() > 0)
+        {
+            <div class="bs-example">
+                <div class="alert alert-success">
+                    <a href="#" class="close" data-dismiss="alert">&times;</a>
+                    <strong>success! </strong>@Html.ValidationMessage("success")
+                </div>
+            </div>
+        }
+        <div class="box-body">
+            <div class="row padding">
+                <div class="row">
+                    <div class="col-md-3"></div>
+                    <div class="col-md-6">
+                        <div class="box box-danger">
+                            <div class="box-header text-center">
+                                <h3 class="box-title text-bold text-blue">Employee Bank Details Wrong</h3>
+                            </div>
+                            <div class="box-body">
+                                <div class="form-horizontal">
+                                    <!-- Date dd/mm/yyyy -->
+                                    <div class="form-group">
+                                        <label for="inputName" class="col-sm-4 control-label">Employee Id</label>
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-blue">
+                                                    <i class="fa fa-home"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.Employeeid, new { @class = "form-control", placeholder = "Enter Emp ID....!", autocomplete = "off" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inputName" class="col-sm-4 control-label">Emp Name</label>
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-blue">
+                                                    <i class="fa fa-home"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.Name, new { @class = "form-control", placeholder = "Enter Emp Name....!", autocomplete = "off" })
+
+                                            </div>
+                                        </div>
+                                        <!-- /.input group -->
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inputName" class="col-sm-4 control-label">Bank Name</label>
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-red">
+                                                    <i class="fa fa-location-arrow"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.BankName, new { @class = "form-control", placeholder = "Enter Bank Name...!", autocomplete = "off" })
+
+                                            </div>
+                                        </div>
+                                        <!-- /.input group -->
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inputName" class="col-sm-4 control-label">IFS Code</label>
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-red">
+                                                    <i class="fa fa-location-arrow"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.IFScode, new { @class = "form-control", placeholder = "Enter IFS Code...!", autocomplete = "off" })
+
+                                            </div>
+                                        </div>
+                                        <!-- /.input group -->
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inputName" class="col-sm-4 control-label">A/C</label>
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-red">
+                                                    <i class="fa fa-location-arrow"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.AcountNO, new { @class = "form-control", placeholder = "Enter Account Number...!", autocomplete = "off" })
+
+                                            </div>
+                                        </div>
+                                        <!-- /.input group -->
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inputName" class="col-sm-4 control-label">Salary status</label>
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-red">
+                                                    <i class="fa fa-location-arrow"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.Salarystatus, new { @class = "form-control", placeholder = "Enter Salary Status...!", autocomplete = "off" })
+
+                                            </div>
+                                        </div>
+                                        <!-- /.input group -->
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inputName" class="col-sm-4 control-label">Month End</label>
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-red">
+                                                    <i class="fa fa-location-arrow"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.MonthEnd, new { @class = "form-control", placeholder = "Enter Month End...!", autocomplete = "off" })
+
+                                            </div>
+                                        </div>
+                                        <!-- /.input group -->
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inputName" class="col-sm-4 control-label">Vendor Code</label>
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-red">
+                                                    <i class="fa fa-location-arrow"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.VendorCode, new { @class = "form-control", placeholder = "Enter Vender Code...!", autocomplete = "off" })
+
+                                            </div>
+                                        </div>
+                                        <!-- /.input group -->
+                                    </div>
+                                   
+                                    <div class="form-group">
+                                        <label for="inputName" class="col-sm-4 control-label">Remarks</label>
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-red">
+                                                    <i class="fa fa-location-arrow"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.Remarks, new { @class = "form-control", placeholder = "Enter Remarks...!", autocomplete = "off" })
+
+                                            </div>
+                                        </div>
+                                        <!-- /.input group -->
+                                    </div>
+
+                                  
+                                    <div class="form-group">
+                                        <div class="col-sm-offset-3 col-sm-9">
+
+                                            <input type="file" name="file" id="file">
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="col-sm-offset-4 col-sm-8">
+                                            <button type="submit" class="btn btn-success" name="Command" value="save">
+                                                <i class="fa fa-home"></i>
+                                                Submit
+                                            </button>
+                                            <button type="submit" class="btn btn-success" name="Command" value="Upload">
+                                                <i class="fa fa-book"></i>
+                                                Bulk-Upload
+                                            </button>
+                                            <button type="button" class="btn btn-dropbox" value="Submit" onclick="downloadTemplate()">
+                                                <i class="fa fa-book"></i>
+                                                Sample File
+                                            </button>
+                                        </div>
+
+                                        <!-- /.input group -->
+                                    </div>
+                                </div>
+                                <!-- /.form group -->
+                            </div>
+                            <!-- /.box-body -->
+                        </div>
+
+                    </div>
+                    <div class="col-md-3"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}
+<script>
+    function downloadTemplate() {
+        window.location.href = '/UploadFile/BankEmployeeACDetails.xlsx';
+    }
+</script>

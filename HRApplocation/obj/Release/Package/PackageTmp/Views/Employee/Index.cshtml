@@ -1,0 +1,649 @@
+﻿@model DOB.Operator
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("Index", "Employee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" , required = "required"}))
+{
+
+    <div class="box box-solid box-warning">
+        <div class="box-header">
+            <h3 class="box-title">Operator Details</h3>
+            <div class="box-tools pull-right">
+                <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
+                    <i class="fa fa-minus"></i>
+                </button>
+            </div>
+        </div><!-- /.box-header -->
+        @if (ViewData.ModelState["ERROR"] != null && ViewData.ModelState["ERROR"].Errors.Count() > 0)
+        {
+
+            <div class="bs-example">
+                <div class="alert alert-danger ">
+                    <a href="#" class="close" data-dismiss="alert">&times;</a>
+                    <strong>Warning! </strong>@Html.ValidationMessage("ERROR")
+                </div>
+            </div>
+        }
+        else if (ViewData.ModelState["success"] != null && ViewData.ModelState["success"].Errors.Count() > 0)
+        {
+            <div class="bs-example">
+                <div class="alert alert-success">
+                    <a href="#" class="close" data-dismiss="alert">&times;</a>
+                    <strong>success! </strong>@Html.ValidationMessage("success")
+                </div>
+            </div>
+        }
+        <div class="box-body">
+            <div class="row padding">
+               
+                 
+                    <div class="col-lg-12 ">
+                       
+                                <div class="form-horizontal well padding">
+                                    <!-- Date dd/mm/yyyy -->
+                                    <div class="form-group">
+
+                                        <label for="inputName" class="col-lg-1 control-label">OperatorID</label>
+                                        <div class="col-lg-2">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-blue">
+                                                    <i class="fa fa-id-card"></i>
+                                                </div>
+                                                @*@Html.DropDownListFor(model => model.DormName, new SelectList(Model.Dorms, "DormName", "DormName", 0), "--Select Dorm--", new { @class = "form-control select2", @style = "width: 100%" , required = "required"})*@
+                                                @Html.TextBoxFor(x => x.EmpID, new { @class = "form-control input-sm", placeholder = "Enter Operator ID....!", autocomplete = "off", required = "required" })                                                
+                                              
+                                            </div>  
+                                                                                   
+                                        </div>
+                                        <button type="button" class="col-lg-1  btn btn-success input-sm" value="Search" onclick="GetOperatorDetails()">
+                                            <i class="fa fa-search"></i>
+                                        </button> 
+
+                                        <label for="inputName" class="col-lg-2 control-label">Operator NAME</label>
+                                        <div class="col-lg-2">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-blue">
+                                                    <i class="fa fa-user"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.EmpName, new { @class = "form-control input-sm", placeholder = "Enter Employee ID....!", autocomplete = "off" , required = "required",@readonly = "readonly"})
+                                            </div>
+                                        </div>
+                                        <label for="inputName" class="col-lg-2 control-label">Father Name</label>
+                                        <div class="col-lg-2">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-blue">
+                                                    <i class="fa fa-building"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.FatherName, new { @class = "form-control input-sm", placeholder = "Enter Employee Name....!", autocomplete = "off" , required = "required"})
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inputName" class="col-lg-2 control-label">Mother Name</label>
+                                        <div class="col-lg-2">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-blue">
+                                                    <i class="fa fa-location-arrow"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.MotherName, new { @class = "form-control input-sm", placeholder = "Enter Dept Name...!", autocomplete = "off" , required = "required"})
+
+                                            </div>
+                                        </div>
+                                        <!-- /.input group -->
+                                        <label for="inputName" class="col-lg-2 control-label">AadharNo</label>
+                                        <div class="col-lg-2">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-red">
+                                                    <i class="fa fa-road"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.AadharNo, new { @class = "form-control input-sm", placeholder = "Enter Site...!", autocomplete = "off" , required = "required"})
+
+                                            </div>
+                                        </div>
+                                        <label for="inputName" class="col-lg-2 control-label">Email ID</label>
+                                        <div class="col-lg-2">
+                                            <div class="input-group">
+
+                                                <div class="input-group-addon text-red">
+                                                    <i class="fa fa-digg"></i>
+                                                </div>
+                                                @Html.TextBoxFor(x => x.PersonalEmailID, new { @class = "form-control input-sm", placeholder = "Enter Passport...!", autocomplete = "off",  required = "required"})
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                   
+                                  
+
+                                  
+                                </div>
+                                <!-- /.form group -->
+                            </div>
+                            <!-- /.box-body -->
+                
+                       <!--Contact Deteails of OPerator-->
+                <div class="col-lg-12 ">
+                    Contact Details
+                    <div class="form-horizontal well padding">
+                        <!-- Date dd/mm/yyyy -->
+                        <div class="form-group">
+                             
+                            <label for="inputName" class="col-lg-2 control-label">ContactNo</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-phone"></i>
+                                    </div>
+                                   
+                                    @*@Html.DropDownListFor(model => model.DormName, new SelectList(Model.Dorms, "DormName", "DormName", 0), "--Select Dorm--", new { @class = "form-control select2", @style = "width: 100%" , required = "required"})*@
+                                    @Html.TextBoxFor(x => x.ContactNo, new { @class = "form-control input-sm Contacts", placeholder = "Enter Contacts", autocomplete = "off", required = "required", @maxLength = "10", @minLength = "1" })
+                                </div>
+                            </div>
+
+                            <label for="inputName" class="col-lg-2 control-label ">Emergency ContactNo</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-phone"></i>
+                                    </div>
+                                  
+                                    @Html.TextBoxFor(x => x.EmergencyContactNo, new { @class = "form-control input-sm Contacts", placeholder = "Enter Contacts", autocomplete = "off" , required = "required"})
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">EmergencyContactPerson</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-phone"></i>
+                                    </div>
+                                 
+                                    @Html.TextBoxFor(x => x.EmergencyContactPerson, new { @class = "form-control input-sm Contacts", placeholder = "Enter Employee Name....!", autocomplete = "off" , required = "required",})
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputName" class="col-lg-2 control-label"></label>
+                            <div class="col-lg-2">
+                                @*<div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-male"></i>
+                                    </div>
+                                  
+                                    @Html.TextBoxFor(x => x.Major, new { @class = "form-control input-sm", placeholder = "Enter Major...!", autocomplete = "off" , required = "required"})
+
+                                </div>*@
+                            </div>
+                            <!-- /.input group -->
+                            <label for="inputName" class="col-lg-2 control-label">Marital Status</label>
+                            <div class="col-lg-2">
+                                @*<div class="input-group">*@
+                                    
+                                    <strong>YES :</strong>@Html.RadioButtonFor(x => x.MaritalStatus, "YES", new { @class = "flat-red",  required = "required"})
+                                    <strong>NO : </strong>@Html.RadioButtonFor(x => x.MaritalStatus, "NO", new { @class = "flat-red",  required = "required"})
+                                 
+
+                                @*</div>*@
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">Religion</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-user-times"></i>
+                                    </div>
+                                    @Html.DropDownListFor(model => model.Religionid, new SelectList(Model.Religions, "Id", "ReligionName", 0), "Select Religions", new { @class = "form-control select2", @style = "width: 100%" , required = "required"})
+                                
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputName" class="col-lg-2 control-label">Route Name</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-rouble"></i>
+                                    </div>
+                                   
+                                  
+                                    @Html.DropDownListFor(model => model.RouteName, new SelectList(Model.Routes, "RouteId", "RouteName", 0), "Select Route", new { @class = "form-control select2", @style = "width: 100%", required = "required", onchange = "ddlRouteChanged(RouteName)" })
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">Boarding Point</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-home"></i>
+                                    </div>
+                                    @Html.DropDownListFor(model => model.BoardingPoint, new SelectList(Model.BoardingPoints, "ID", "BOARDINGPOINT", 0), "Select Route", new { @class = "form-control select2", @style = "width: 100%", required = "required" })
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">Blood Group</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-book"></i>
+                                    </div>
+                                    @Html.DropDownListFor(model => model.BloodGroupid, new SelectList(Model.BloodGroups, "Id", "BloodGroupName", 0), "Select BloodGroup", new { @class = "form-control select2", @style = "width: 100%" })
+                                </div>
+                            </div>
+                            <!-- /.input group -->
+                     
+                    </div>
+                    <!-- /.form group -->
+                </div>
+                
+               
+            </div>
+                <!--Education Deteails of OPerator-->
+                <div class="col-lg-12 ">
+                    Education Details
+                    <div class="form-horizontal well padding">
+                        <!-- Date dd/mm/yyyy -->
+                        <div class="form-group ">
+
+                            <label for="inputName" class="col-lg-2 control-label">Education</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-address-card"></i>
+                                    </div>
+
+                                    @Html.DropDownListFor(model => model.Educations[0].EducationId, new SelectList(Model.Educations, "EducationId", "EducationName", 0), "--Select Education--", new { @class = "form-control input-sm select2", @style = "width: 100%", onchange = "ddlEducationChanged()" , required = "required"})
+                                    
+                                </div>
+                            </div>
+
+                            <label for="inputName" class="col-lg-2 control-label inpu">Course</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-location-arrow"></i>
+                                    </div>
+
+                                    @Html.DropDownListFor(model => model.Courses[0].CourseId, new SelectList(Model.Courses, "CourseId", "CourseName", 0), "--Select Course--", new { @class = "form-control input-sm select2", @style = "width: 100%" , required = "required"})
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">UniversityInstitute</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-location-arrow"></i>
+                                    </div>
+                                   
+                                    @Html.DropDownListFor(model => model.UniversityInstitute, new SelectList(Model.Univesities, "UniversityId", "UniversityName", 0), "--Select Course--", new { @class = "form-control input-sm select2", @style = "width: 100%", required = "required" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputName" class="col-lg-2 control-label">CourseType</label>
+                            <div class="col-lg-6">
+                                <div class="input-group">
+                                 
+
+                                    <strong>Full Time : </strong>&nbsp; @Html.RadioButtonFor(x => x.CourseType, "FullTime", new { @class = "flat-red",  required = "required"})
+                                    &nbsp;<strong>Part Time : </strong>&nbsp; @Html.RadioButtonFor(x => x.CourseType, "PartTime", new { @class = "flat-red",  required = "required"})
+                                    &nbsp; <strong>Correspondence/Distance learning :</strong>&nbsp;@Html.RadioButtonFor(x => x.CourseType, "Distance", new { @class = "flat-red",  required = "required"})
+                                    &nbsp; <strong>pursuing :</strong>&nbsp;@Html.RadioButtonFor(x => x.CourseType, "pursuing", new { @class = "flat-red", required = "required" })
+
+                                </div>
+                            </div>
+                            <!-- /.input group -->
+                            <label for="inputName" class="col-lg-2 control-label">Passing Out Year</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa-location-arrow"></i>
+                                    </div>
+
+                                    @Html.TextBoxFor(x => x.PassingOutYear, new { @class = "form-control input-sm datepicker", placeholder = "Enter Year...!", autocomplete = "off" , required = "required"})
+
+                                </div>
+                            </div>
+                           
+                        </div>
+
+                      
+                        <!-- /.form group -->
+                    </div>
+                     Permanent Address Details
+                    <div class="form-horizontal well padding">
+                        <!-- Date dd/mm/yyyy -->
+                        <div class="form-group ">
+
+                            <label for="inputName" class="col-lg-2 control-label">Address</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-address-card"></i>
+                                    </div>
+
+                                    @*@Html.DropDownListFor(model => model.DormName, new SelectList(Model.Dorms, "DormName", "DormName", 0), "--Select Dorm--", new { @class = "form-control select2", @style = "width: 100%" , required = "required"})*@
+                                    @Html.TextBoxFor(x => x.PermanentAddress, new { @class = "form-control input-sm", placeholder = "Enter PermanentAddress....!", autocomplete = "off" , required = "required"})
+                                </div>
+                            </div>
+
+                            <label for="inputName" class="col-lg-2 control-label inpu">State</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-location-arrow"></i>
+                                    </div>
+
+                                    @Html.DropDownListFor(model => model.PermanentState, new SelectList(Model.States, "StateId", "StateName", 0), "Select State", new { @class = "form-control select2", @style = "width: 100%", onchange = "ddlStateChanged('Permanent')",  required = "required"})
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">District</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-location-arrow"></i>
+                                    </div>
+                                    @Html.DropDownListFor(model => model.PermanentDistrict, new SelectList(Model.Districts, "DistrictId", "DistrictName", 0), "Select District", new { @class = "form-control select2", @style = "width: 100%", onchange = "ddlDistrictChanged('Permanent')" , required = "required"})
+                                   
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputName" class="col-lg-2 control-label">Mandal</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-location-arrow"></i>
+                                    </div>
+                                    @Html.DropDownListFor(model => model.PermanentMandal, new SelectList(Model.Mandals, "MandalId", "MandalName", 0), "Select Mandal", new { @class = "form-control select2", @style = "width: 100%", onchange = "ddlMandalChanged('Permanent')" , required = "required"})
+
+
+                                </div>
+                            </div>
+                            <!-- /.input group -->
+                            <label for="inputName" class="col-lg-2 control-label">City Village</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa-location-arrow"></i>
+                                    </div>
+                                    @Html.DropDownListFor(model => model.PermanentCityVillage, new SelectList(Model.Villages, "VillageId", "VillageName", 0), "Select Village", new { @class = "form-control select2", @style = "width: 100%" , required = "required"})
+                                  
+
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">Pincode</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-pinterest"></i>
+                                    </div>
+
+                                    @Html.TextBoxFor(x => x.PermanentPincode, new { @class = "form-control input-sm Pincode", placeholder = "Enter Pincode...!", autocomplete = "off" , required = "required"})
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputName" class="col-lg-2 control-label">NearestBustop</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-bus"></i>
+                                    </div>
+
+                                    @Html.TextBoxFor(x => x.NearestBustop, new { @class = "form-control input-sm", placeholder = "Enter NearestBustop...!", autocomplete = "off" , required = "required"})
+
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">Major Location</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-map"></i>
+                                    </div>
+
+                                    @Html.TextBoxFor(x => x.NearestMajorLocation, new { @class = "form-control input-sm", placeholder = "Enter Location...!", autocomplete = "off" , required = "required"})
+
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">Landmark</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-mars"></i>
+                                    </div>
+
+                                    @Html.TextBoxFor(x => x.Landmark, new { @class = "form-control input-sm", placeholder = "Enter Landmark...!", autocomplete = "off" , required = "required"})
+
+                                </div>
+                            </div>
+                            <!-- /.input group -->
+
+
+
+
+
+
+
+
+                        </div>
+                        <!-- /.form group -->
+                    </div>
+                    Present Address Details
+                    <div class="form-horizontal well padding">
+                        <!-- Date dd/mm/yyyy -->
+                        <div class="form-group ">
+
+                            <label for="inputName" class="col-lg-2 control-label">Address</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-address-card"></i>
+                                    </div>
+
+                                
+                                    @Html.TextBoxFor(x => x.PresentAddress, new { @class = "form-control input-sm", placeholder = "Enter Address....!", autocomplete = "off" , required = "required"})
+                                </div>
+                            </div>
+
+                            <label for="inputName" class="col-lg-2 control-label inpu">State</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-location-arrow"></i>
+                                    </div>
+                                    @Html.DropDownListFor(model => model.PresentState, new SelectList(Model.States, "StateId", "StateName", 0), "Select State", new { @class = "form-control select2", @style = "width: 100%", onchange = "ddlStateChanged('Present')" , required = "required"})
+                                   
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">District</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-location-arrow"></i>
+                                    </div>
+                                    @Html.DropDownListFor(model => model.PresentDistrict, new SelectList(Model.Districts, "DistrictId", "DistrictName", 0), "Select District", new { @class = "form-control select2", @style = "width: 100%", onchange = "ddlDistrictChanged('Present')" , required = "required"})
+                                   
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputName" class="col-lg-2 control-label">Mandal</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-location-arrow"></i>
+                                    </div>
+                                    @Html.DropDownListFor(model => model.PresentMandal, new SelectList(Model.Mandals, "MandalId", "MandalName", 0), "Select Mandal", new { @class = "form-control select2", @style = "width: 100%",onchange="ddlMandalChanged('Present')" , required = "required"})
+                                  
+                                </div>
+                            </div>
+                            <!-- /.input group -->
+                            <label for="inputName" class="col-lg-2 control-label">CityVillage</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa-location-arrow"></i>
+                                    </div>
+                                    @Html.DropDownListFor(model => model.PresentCityVillage, new SelectList(Model.Villages, "VillageId", "VillageName", 0), "Select Village", new { @class = "form-control select2", @style = "width: 100%" , required = "required"})
+
+
+                              
+
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">Pincode</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-pinterest"></i>
+                                    </div>
+
+                                    @Html.TextBoxFor(x => x.PresentPincode, new { @class = "form-control input-sm Pincode", placeholder = "Enter PresentPincode...!", autocomplete = "off" , required = "required"})
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputName" class="col-lg-2 control-label">NearestBustop</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-bus"></i>
+                                    </div>
+
+                                    @Html.TextBoxFor(x => x.PNearestBustop, new { @class = "form-control input-sm", placeholder = "Enter NearestBustop...!", autocomplete = "off" , required = "required"})
+
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">Major Location</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-map"></i>
+                                    </div>
+
+                                    @Html.TextBoxFor(x => x.PNearestMajorLocation, new { @class = "form-control input-sm", placeholder = "Enter Location...!", autocomplete = "off" , required = "required"})
+
+                                </div>
+                            </div>
+                            <label for="inputName" class="col-lg-2 control-label">Landmark</label>
+                            <div class="col-lg-2">
+                                <div class="input-group">
+                                    <div class="input-group-addon text-blue">
+                                        <i class="fa fa-mars"></i>
+                                    </div>
+
+                                    @Html.TextBoxFor(x => x.PLandmark, new { @class = "form-control input-sm", placeholder = "Enter Landmark...!", autocomplete = "off" , required = "required"})
+
+                                </div>
+                            </div>
+                            <!-- /.input group -->
+
+
+
+
+
+
+
+
+                        </div>
+                        <!-- /.form group -->
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-offset-6 col-sm-6">
+                            <button type="submit" class="btn btn-success" name="Command" value="save">
+                                <i class="fa fa-save"></i>
+                                Save
+                            </button>
+                            @*<button type="submit" class="btn btn-success" name="Command" value="Upload">
+                                <i class="fa fa-upload"></i>
+                                Bulk-Upload
+                            </button>
+                            <button type="button" class="btn btn-dropbox" value="Submit" onclick="GetClientReport()">
+                                <i class="fa fa-download"></i>
+                                Sample File
+                            </button>*@
+                        </div>
+
+                        <!-- /.input group -->
+                    </div>
+                    <div class="form-group">
+
+                        <div class="col-lg-2">
+                            <div class="input-group text-red">
+
+                                @Html.ValidationSummary()
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+        </div>
+    </div>
+     </div>
+}
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<script>
+    function GetClientReport() {
+        debugger;
+
+        window.location.href = '../Upload_Files/IDLEmployees.xlsx'; 
+
+    };
+    function GetOperatorDetails() {
+        var EmployeeID = $("#EmpID").val();
+        if (EmployeeID != '') {
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/Employee/GetDetailsByEmployeeid",
+                data: "{'Employeeid':'" + EmployeeID + "'}",
+                success: function (data) {
+                    if(data!="")
+                    {
+                        $("#EmpName").val(data);
+                    }else
+                    {
+                        alert("Not exists Employee ID");
+                    }
+                   
+                   
+                },
+                error: function () {
+                    alert('Get Locations Error');
+                }
+
+
+            })
+        }else
+        {
+            alert("Please Enter Employee id");
+        }
+    }
+   
+//$( "form" ).submit(function( event ) {
+//    if ($("#ContactNo").val().length!=10) {
+//        alert("Contact No is not Current");
+       
+//    } else if ($("#EmergencyContactNo").val().length != 10) {
+//        alert("Emergency ContactNo No is not Current");
+//    } else if ($("#EmergencyContactPerson").val().length != 10) {
+//        alert("Emergency Contact Person No is not Current");
+//    } else {
+//        return;
+//    }
+//    event.preventDefault();
+//});
+   
+</script>
+
